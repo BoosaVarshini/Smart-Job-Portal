@@ -1,0 +1,95 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Analytics</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'recruiter_dashboard' %}">Dashboard</a>
+    <a href="{% url 'recruiter_analytics' %}">Analytics</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Recruiter Analytics</h1>
+
+    <p class="dashboard-subtitle">
+        Track your recruitment activity and application statistics.
+    </p>
+
+    <!-- STATISTICS CARDS -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Jobs Posted</h3>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Applicants</h3>
+            <h2>{{ total_applicants }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>Pending Applications</h3>
+            <h2>{{ pending_applications }}</h2>
+        </div>
+
+        <div class="stat-card accepted">
+            <h3>Accepted Applications</h3>
+            <h2>{{ accepted_applications }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected Applications</h3>
+            <h2>{{ rejected_applications }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Application Success Rate</h3>
+            <h2>{{ application_success_rate }}%</h2>
+        </div>
+
+    </div>
+
+    <!-- RECRUITMENT SUMMARY -->
+
+    <h2 class="section-heading">Recruitment Overview</h2>
+
+    <div class="application-card">
+
+        <h3>Recruitment Summary</h3>
+
+        <p><strong>Jobs Posted:</strong> {{ total_jobs }}</p>
+
+        <p><strong>Applicants Received:</strong> {{ total_applicants }}</p>
+
+        <p><strong>Pending Applications:</strong> {{ pending_applications }}</p>
+
+        <p><strong>Accepted Applications:</strong> {{ accepted_applications }}</p>
+
+        <p><strong>Rejected Applications:</strong> {{ rejected_applications }}</p>
+
+        <p><strong>Application Success Rate:</strong> {{ application_success_rate }}%</p>
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'recruiter_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

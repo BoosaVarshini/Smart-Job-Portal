@@ -1,0 +1,85 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a New Job</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'recruiter_dashboard' %}">Dashboard</a>
+    <a href="{% url 'recruiter_analytics' %}">Analytics</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Post a New Job</h1>
+    <p class="dashboard-subtitle">
+        Find talented candidates by creating a job opportunity.
+    </p>
+
+    <div class="job-form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Job Title</label>
+            <input type="text" name="title"
+                   placeholder="Example: Python Developer" required>
+            <label for="category">Job Category:</label>
+
+<select name="category" id="category" required>
+
+    <option value="">Select Category</option>
+
+    <option value="Python Developer">Python Developer</option>
+
+    <option value="Java Developer">Java Developer</option>
+
+    <option value="Web Developer">Web Developer</option>
+
+    <option value="Frontend Developer">Frontend Developer</option>
+
+    <option value="Backend Developer">Backend Developer</option>
+
+    <option value="Software Developer">Software Developer</option>
+
+    <option value="Other">Other</option>
+
+</select>
+
+            <label>Company Name</label>
+            <input type="text" name="company"
+                   placeholder="Enter company name" required>
+
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Example: Hyderabad" required>
+
+            <label>Salary</label>
+            <input type="number" name="salary"
+                   placeholder="Enter salary" min="0" required>
+
+            <label>Job Description</label>
+            <textarea name="description" rows="6"
+                      placeholder="Enter job requirements and responsibilities"
+                      required></textarea>
+
+            <button type="submit">Post Job</button>
+
+            <a href="{% url 'recruiter_dashboard' %}">Cancel</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

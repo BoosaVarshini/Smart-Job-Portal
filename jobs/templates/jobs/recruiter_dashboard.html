@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'recruiter_dashboard' %}">Dashboard</a>
+    <a href="{% url 'recruiter_analytics' %}">Analytics</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+    <span>Welcome, {{ request.user.username }}</span>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Recruiter Dashboard</h1>
+    <p class="dashboard-subtitle">
+        Manage your job postings and track applicants.
+    </p>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Jobs Posted</h3>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Applicants</h3>
+            <h2>{{ total_applicants }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>Pending Applications</h3>
+            <h2>{{ pending_applications }}</h2>
+        </div>
+
+        <div class="stat-card accepted">
+            <h3>Accepted Applications</h3>
+            <h2>{{ accepted_applications }}</h2>
+        </div>
+
+    </div>
+
+    <div class="recruiter-actions">
+        <a href="{% url 'add_job' %}">+ Post a New Job</a>
+        <a href="{% url 'recruiter_analytics' %}">View Analytics</a>
+    </div>
+
+    <h2 class="section-heading">My Posted Jobs</h2>
+
+    <div class="recent-applications">
+
+        {% for job in jobs %}
+        <div class="application-card">
+
+            <h3>{{ job.title }}</h3>
+
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Salary:</strong> ₹{{ job.salary }}</p>
+            <p><strong>Applicants:</strong> {{ job.applicant_count }}</p>
+
+            <div class="job-actions">
+                <a href="{% url 'view_applicants' job.id %}">
+                    View Applicants
+                </a>
+
+                <a href="{% url 'edit_job' job.id %}">
+                    Edit Job
+                </a>
+
+                <a class="delete-link" href="{% url 'delete_job' job.id %}">
+                    Delete Job
+                </a>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <p>You have not posted any jobs yet.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

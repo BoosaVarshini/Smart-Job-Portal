@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+    <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Edit Your Profile</h1>
+    <p class="dashboard-subtitle">
+        Update your personal account information.
+    </p>
+
+    <div class="edit-profile-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Changes</button>
+
+            <a href="{% url 'my_profile' %}">Cancel</a>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

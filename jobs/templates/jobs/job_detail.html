@@ -1,0 +1,125 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+
+    {% if user.is_authenticated %}
+
+        {% if user.userprofile.role == 'Job Seeker' %}
+            <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_applications' %}">My Applications</a>
+            <a href="{% url 'jobseeker_profile' %}">My Profile</a>
+        {% else %}
+            <a href="{% url 'recruiter_dashboard' %}">Recruiter Dashboard</a>
+        {% endif %}
+
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+
+
+<div class="dashboard-container">
+
+    <div class="application-card">
+
+        <h1>{{ job.title }}</h1>
+
+        <h3>{{ job.company }}</h3>
+        <p>
+    <strong>Category:</strong>
+    {{ job.category }}
+</p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ job.location }}
+        </p>
+
+        <p>
+            <strong>Salary:</strong>
+            ₹{{ job.salary }}
+        </p>
+
+        <h3>Job Description</h3>
+
+        <p>{{ job.description }}</p>
+
+        <p>
+            <strong>Posted Date:</strong>
+            {{ job.posted_date }}
+        </p>
+
+        <hr>
+
+        <!-- JOB APPLICATION SECTION -->
+
+        {% if user.is_authenticated %}
+
+            {% if user.userprofile.role == 'Job Seeker' %}
+
+                {% if has_applied %}
+
+                    <button type="button" disabled>
+                        Already Applied
+                    </button>
+
+                    <p>
+                        You have already applied for this job.
+                    </p>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'apply_job' job.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Apply Now
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+
+                <p>Recruiters cannot apply for jobs.</p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p>
+                Please
+                <a href="{% url 'login' %}">Login</a>
+                to apply for this job.
+            </p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

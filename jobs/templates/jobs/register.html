@@ -1,0 +1,36 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartJob Registration</title>
+</head>
+<body>
+
+    <h1>Create Your Account</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <label for="role">Select Account Type:</label>
+
+        <select name="role" id="role" required>
+            <option value="">Select Account Type</option>
+            <option value="Job Seeker">Job Seeker</option>
+            <option value="Recruiter">Recruiter</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Register
+        </button>
+    </form>
+
+    <p>Already have an account?</p>
+    <a href="{% url 'login' %}">Login Here</a>
+
+</body>
+</html>
+```

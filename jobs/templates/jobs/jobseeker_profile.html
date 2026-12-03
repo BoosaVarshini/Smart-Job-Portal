@@ -1,0 +1,85 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Profile</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+    <a href="{% url 'my_applications' %}">My Applications</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+</nav>
+
+<div class="dashboard-container">
+    {% if messages %}
+    {% for message in messages %}
+        <p style="color: green; font-weight: bold;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endif %}
+
+    <h1>My Job Seeker Profile</h1>
+    <p class="dashboard-subtitle">
+        Complete your professional information and upload your resume.
+    </p>
+
+    <div class="job-form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>First Name</label>
+            <input type="text" name="first_name"
+                   value="{{ request.user.first_name }}">
+
+            <label>Last Name</label>
+            <input type="text" name="last_name"
+                   value="{{ request.user.last_name }}">
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ request.user.email }}" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone"
+                   value="{{ profile.phone }}"
+                   placeholder="Enter phone number">
+
+            <label>Education</label>
+            <input type="text" name="education"
+                   value="{{ profile.education }}"
+                   placeholder="Example: B.Tech Computer Science">
+
+            <label>Skills</label>
+            <textarea name="skills" rows="4"
+                      placeholder="Python, Django, SQL, HTML, CSS">{{ profile.skills }}</textarea>
+
+            <label>Upload Resume (PDF)</label>
+            <input type="file" name="resume" accept=".pdf">
+
+            {% if profile.resume %}
+                <p>Current Resume:
+                    <a href="{{ profile.resume.url }}" target="_blank">
+                        View Resume
+                    </a>
+                </p>
+            {% endif %}
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

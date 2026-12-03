@@ -1,0 +1,92 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Applicants</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'recruiter_dashboard' %}">Dashboard</a>
+    <a href="{% url 'recruiter_analytics' %}">Analytics</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Job Applicants</h1>
+    <p class="dashboard-subtitle">Review applications and update candidate status.</p>
+
+    <div class="recent-applications">
+
+        {% for application in applications %}
+        <div class="application-card">
+
+            <h3>{{ application.user.username }}</h3>
+
+            <p><strong>Email:</strong> {{ application.user.email }}</p>
+            <p>
+    <strong>Phone:</strong>
+    {{ application.user.userprofile.phone }}
+</p>
+
+<p>
+    <strong>Education:</strong>
+    {{ application.user.userprofile.education }}
+</p>
+
+<p>
+    <strong>Skills:</strong>
+    {{ application.user.userprofile.skills }}
+</p>
+
+{% if application.user.userprofile.resume %}
+    <p>
+        <strong>Resume:</strong>
+        <a href="{{ application.user.userprofile.resume.url }}"
+           target="_blank">
+            View / Download Resume
+        </a>
+    </p>
+{% else %}
+    <p><strong>Resume:</strong> Not uploaded</p>
+{% endif %}
+            <p><strong>Applied For:</strong> {{ application.job.title }}</p>
+            <p><strong>Applied On:</strong> {{ application.applied_at }}</p>
+            <p><strong>Status:</strong> {{ application.status }}</p>
+
+            <div class="job-actions">
+
+                <form method="POST" action="{% url 'update_application_status' application.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="Accepted">
+                    <button type="submit">Accept</button>
+                </form>
+
+                <form method="POST" action="{% url 'update_application_status' application.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="Rejected">
+                    <button type="submit">Reject</button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+        <p>No applicants have applied for this job yet.</p>
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'recruiter_dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

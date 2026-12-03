@@ -1,0 +1,60 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>My Applications</h1>
+    <p class="dashboard-subtitle">
+        Track the status of all your job applications.
+    </p>
+
+    <div class="recent-applications">
+
+        {% for application in applications %}
+        <div class="application-card">
+
+            <h3>{{ application.job.title }}</h3>
+            <p>Company: {{ application.job.company }}</p>
+            <p>Location: {{ application.job.location }}</p>
+            <p>Applied On: {{ application.applied_at }}</p>
+
+            <p>
+                Status:
+                <strong>{{ application.status }}</strong>
+            </p>
+
+            <a href="{% url 'job_detail' application.job.id %}">
+                View Job
+            </a>
+
+        </div>
+
+        {% empty %}
+        <p>You have not applied for any jobs yet.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

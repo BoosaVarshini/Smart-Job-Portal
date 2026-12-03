@@ -1,0 +1,211 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Job Portal</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'home' %}#jobs">Browse Jobs</a>
+
+        <a href="{% url 'home' %}#about">About</a>
+
+        {% if user.is_authenticated %}
+
+            <span>Welcome, {{ user.username }}</span>
+
+            {% if user.userprofile.role == 'Job Seeker' %}
+
+                <a href="{% url 'jobseeker_dashboard' %}">
+                    Job Seeker Dashboard
+                </a>
+
+                <a href="{% url 'my_applications' %}">
+                    My Applications
+                </a>
+
+            {% elif user.userprofile.role == 'Recruiter' %}
+
+                <a href="{% url 'recruiter_dashboard' %}">
+                    Recruiter Dashboard
+                </a>
+
+            {% endif %}
+
+            <a href="{% url 'my_profile' %}">
+                My Profile
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Find Your Dream Job Today!</h1>
+
+        <p>
+            Discover thousands of job opportunities
+            and build your career with us.
+        </p>
+
+        <!-- Search and Category Filter -->
+        <form method="GET" action="{% url 'home' %}" class="search-box">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Enter job title or location"
+                value="{{ request.GET.q }}"
+            >
+
+            <select name="category">
+
+                <option value="">All Categories</option>
+
+                {% for value, label in categories %}
+
+                    <option value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Search Jobs</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Featured Jobs -->
+    <section class="jobs-section" id="jobs">
+
+        <h2>Featured Jobs</h2>
+
+        <div class="job-container">
+
+            {% for job in jobs %}
+
+                <div class="job-card">
+
+                    <h3>{{ job.title }}</h3>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ job.category }}
+                    </p>
+
+                    <p>
+                        <strong>Company:</strong>
+                        {{ job.company }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job.location }}
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        ₹{{ job.salary }}
+                    </p>
+
+                    <p>{{ job.description }}</p>
+
+                    <a href="{% url 'job_detail' job.id %}">
+                        View Details
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No jobs available currently.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+<!-- Pagination -->
+
+<!-- Pagination -->
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&page=1">
+            First
+        </a>
+
+        <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&page={{ page_obj.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&page={{ page_obj.next_page_number }}">
+            Next
+        </a>
+
+        <a href="?q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}&page={{ page_obj.paginator.num_pages }}">
+            Last
+        </a>
+    {% endif %}
+
+</div>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About Smart Job Portal</h2>
+
+        <p>
+            Smart Job Portal connects job seekers
+            with recruiters and helps candidates
+            discover suitable career opportunities.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Smart Job Portal. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

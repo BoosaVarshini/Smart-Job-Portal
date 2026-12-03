@@ -1,0 +1,22 @@
+# Virtual environment
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database
+db.sqlite3
+
+# Uploaded resumes
+media/
+
+# Secret files
+.env
+
+# Generated static files
+staticfiles/
+
+# Editor settings
+.vscode/

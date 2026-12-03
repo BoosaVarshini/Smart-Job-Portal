@@ -1,0 +1,99 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'my_applications' %}">My Applications</a>
+    <a href="{% url 'my_profile' %}">My Profile</a>
+    <span>Welcome, {{ request.user.username }}</span>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Job Seeker Dashboard</h1>
+    <p class="dashboard-subtitle">
+        Track your job applications and discover new opportunities.
+    </p>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Jobs</h3>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>My Applications</h3>
+            <h2>{{ total_applications }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>Pending</h3>
+            <h2>{{ pending_applications }}</h2>
+        </div>
+
+        <div class="stat-card accepted">
+            <h3>Accepted</h3>
+            <h2>{{ accepted_applications }}</h2>
+        </div>
+
+        <div class="stat-card rejected">
+            <h3>Rejected</h3>
+            <h2>{{ rejected_applications }}</h2>
+        </div>
+
+    </div>
+
+    <h2 class="section-heading">Quick Actions</h2>
+
+    <div class="quick-actions">
+        <a href="{% url 'home' %}">Browse Jobs</a>
+        <a href="{% url 'my_applications' %}">My Applications</a>
+        <a href="{% url 'my_profile' %}">My Profile</a>
+        <a href="{% url 'jobseeker_profile' %}">My Job Seeker Profile</a>
+    </div>
+
+    <h2 class="section-heading">Recent Applications</h2>
+
+    <div class="recent-applications">
+
+        {% for application in recent_applications %}
+        <div class="application-card">
+            <h3>{{ application.job.title }}</h3>
+            <p>Company: {{ application.job.company }}</p>
+            <p>Location: {{ application.job.location }}</p>
+            <p>Applied On: {{ application.applied_at }}</p>
+
+            <p>
+                Status:
+                <strong>{{ application.status }}</strong>
+            </p>
+
+            <a href="{% url 'job_detail' application.job.id %}">
+                View Job
+            </a>
+        </div>
+
+        {% empty %}
+        <p>You have not applied for any jobs yet.</p>
+        {% endfor %}
+`
+    </div>
+
+</div>
+
+</body>
+</html>
